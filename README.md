@@ -22,7 +22,9 @@ Leave device_id unset only when exactly one compatible Pico is connected. Set pr
 | ~/status | VehicleStatus | MCU status and output selection, with freshness and connection state |
 | ~/diagnostics | DiagnosticArray | Low-rate link and frame diagnostics |
 
-The vehicle interface never resumes motion after reconnect or an RC edge. To run autonomy, submit a stamped SetMode request using the current session and generation, wait for fresh AUTO status, then send freshly stamped commands with the new generation. Both axes default to HOST when requesting AUTO. RC/RC requests Manual. Pan PWM status is the programmed output. Status with fresh=false is historical or unobserved.
+After a USB reconnect or a transition between GOOD and BAD RC quality, Autonomy requires a new request. Submit a stamped SetMode request using the current session and generation, wait for fresh AUTO status, then send freshly stamped commands with the new generation. Both axes default to HOST when requesting AUTO.
+
+RC/RC requests Manual. From Neutral, the Pico enters Manual when both RC channels qualify and a fresh throttle sample falls within the calibrated neutral band. Pan PWM status is the programmed output. Status with fresh=false is historical or unobserved.
 
 The installed lib/rc_car_interface/rc_car_maintenance_link executable is a direct USB transport for deployment maintenance. It requires the exact device ID and profile ID, with an optional build pin. It confirms HOLD, ENTER, PULSE <us>, EXIT and ABORT using fresh firmware status. ENTER reports MAINTENANCE. EXIT and ABORT report HOLD. Follow the selected deployment procedure and isolate propulsion before using it.
 
