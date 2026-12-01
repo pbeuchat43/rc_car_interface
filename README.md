@@ -39,3 +39,5 @@ ctest --test-dir build/native --output-on-failure
 ~~~
 
 The Linux suite uses a pseudo-terminal rather than a physical Pico.
+
+See the [contributor guide](AGENTS.md) for shared naming and repository conventions.
